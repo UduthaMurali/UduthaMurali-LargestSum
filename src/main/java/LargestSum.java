@@ -1,4 +1,5 @@
 
+import java.util.Collections;
 import java.util.List;
 
 public class LargestSum {
@@ -9,7 +10,21 @@ public class LargestSum {
      * @param nums a list of ints.
      * @return the largest possible sum of separate numbers from nums.
      */
-    public int bigSum(List<Integer> nums){
-        return 0;
+      
+    public int bigSum(List<Integer> nums) {
+        if (nums == null || nums.size() < 2) {
+            throw new IllegalArgumentException("List must contain at least two numbers.");
+        }
+
+        nums.sort(Collections.reverseOrder());
+
+        int first = nums.get(0);
+        int firstCount = Collections.frequency(nums, first);
+
+        if (firstCount >= 2) {
+            return first + first;  
+        } else {
+            return first + nums.get(1); 
     }
+}
 }
